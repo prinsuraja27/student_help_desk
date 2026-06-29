@@ -6,6 +6,15 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
+
+@app.get("/")
+def home():
+    return {"message": "Student Help Desk is live"}
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 DATA_FILE = DATA_DIR / "requests.json"
